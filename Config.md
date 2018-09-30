@@ -8,7 +8,7 @@ The config system in Display Lock takes the `SETTINGS` struct object and writes 
 ***
 
 ## Settings Structure
-Declared in `dispLib\include\common.g`
+Declared in `dispLib\include\common.h`
 
 ```c
 struct SETTINGS
