@@ -19,6 +19,8 @@ struct SETTINGS
     BOOL foreground;
     BOOL borderless;
     BOOL fullScreen;
+    int numOfHotkeys;
+    HOTKEY hotkeys[1];
 };
 ```
 
@@ -32,3 +34,20 @@ struct SETTINGS
 | `borderless` | `BOOL` | When this option is checked, the program will convert the selected window to a borderless window style |
 | `fullScreen` | `BOOL` | When this option is checked, the program will resize the window to the main monitor width |
 
+#### Hotkeys
+-------
+
+```c
+struct HOTKEY
+{
+    int id;
+    int modifiers;
+    unsigned int key;
+};
+```
+
+|Variable | Data Type | Description|
+|:---:|:---:|:---:|
+| `id` | `int`| Action associated with the hotkey. This message will be sent do the `WPARAM` of a `WM_HOTKEY` message to the main window loop |
+| `modifiers` | `int` | This is any key modifiers. This can be zero for no modifiers or it it can contain bits that have been `or'd` together. See MSDN for more information. |
+| `key` | `unsigned int` | This is the key that is pressed. Together with the modifier a hotkey can be registered.
