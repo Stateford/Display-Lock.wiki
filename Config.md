@@ -51,3 +51,20 @@ struct HOTKEY
 | `id` | `int`| Action associated with the hotkey. This message will be sent do the `WPARAM` of a `WM_HOTKEY` message to the main window loop |
 | `modifiers` | `int` | This is any key modifiers. This can be zero for no modifiers or it it can contain bits that have been `or'd` together. See MSDN for more information. |
 | `key` | `unsigned int` | This is the key that is pressed. Together with the modifier a hotkey can be registered.
+
+## Applications Structure
+
+This struct is stored in `%APPDATA%\DisplayLock\applications.DLOCK`. These are the applications settings for the application white list feature.
+
+```c
+struct APPLICATION_LIST
+{
+    int count;
+    APPLICATION_SETTINGS *applications;
+};
+```
+|Variable | Data Type | Description|
+|:---:|:---:|:---:|
+| `count` | `int`| The number of APPLICATION_SETTINGS store in the struct. |
+| `applications` | `APPLICATION_SETTINGS` | A dynamically allocated member that reads / writes the of N applications to a config |
+
